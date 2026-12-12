@@ -17,7 +17,7 @@ export default defineConfig({
     },
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/neotales/vaelway' }],
     sidebar: [
-      { label: 'Getting started', items: ['getting-started/quickstart', 'guides/configuration'] },
+      { label: 'Getting started', items: ['getting-started/install', 'getting-started/quickstart', 'guides/configuration'] },
       { label: 'Routing & TLS', items: ['guides/docker-labels', 'guides/database-tls', 'guides/acme-certificates'] },
       { label: 'Operations', items: ['guides/blue-green-deployments', 'guides/admin-dashboard-auth', 'guides/benchmarks'] },
       { label: 'Development & reference', items: ['guides/embedding-rust', 'reference/cli'] },

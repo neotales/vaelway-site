@@ -7,24 +7,7 @@ Use `vaelway <command> --help` for command-specific options. `--json` works on e
 
 ## Installer options
 
-The [quickstart](/getting-started/quickstart/#install) shows the Bash and PowerShell one-liners hosted at `https://vaelway.com/install.sh` and `https://vaelway.com/install.ps1`.
-These options belong to the installer scripts, not the `vaelway` binary. Options override environment variables; environment overrides defaults.
-
-| Environment | Bash | PowerShell | Default |
-| --- | --- | --- | --- |
-| `VAELWAY_VERSION` | `-v`, `--version` | `-Version` | `latest.txt` at vaelway.com, then GitHub `dev` |
-| `VAELWAY_INSTALL_DIR` (fallback `VAEL_INSTALL_DIR`) | `-d`, `--install-dir` | `-InstallDir` | `~/.vael` |
-| `VAELWAY_NO_MODIFY_PATH` | `--no-modify-path` | `-NoModifyPath` | false |
-| `VAELWAY_RELEASE_BASE` | `--release-base` | `-ReleaseBase` | `https://github.com/neotales/vaelway/releases/download` |
-| `VAELWAY_LATEST_URL` | `--latest-url` | `-LatestUrl` | overrides the default pointer URLs |
-| `VAELWAY_TARGET` | `--target` | `-Target` | detected release triple |
-| `VAELWAY_QUIET` | `-q`, `--quiet` | `-Quiet` | false |
-| — | `-h`, `--help` | `-Help` | show usage |
-
-Boolean environment values accept `1`, `true`, or `yes`. The installers place only `bin/vaelway` (`vaelway.exe` on Windows) and `share/vaelway/LICENSE.md` under the prefix, preserving sibling tools.
-Unix profiles are never edited; a PATH hint is printed unless suppressed. PowerShell updates Windows user Path unless `-NoModifyPath` is set.
-Downloads require HTTPS/TLS 1.2+, verify `SHA256SUMS` before extraction, and reject unsafe archive entries and expansion over 256 MiB. Checksums are not independent release signatures.
-For local mock tests only, `VAELWAY_ALLOW_INSECURE_LOCALHOST=1` permits HTTP with the exact `127.0.0.1` or `localhost` authority.
+See [Installation](/getting-started/install/) for the Bash and PowerShell one-liners, full environment variable and flag reference, defaults, and verification behavior. Installer options are separate from the `vaelway` binary's commands below.
 
 ## Files and startup
 

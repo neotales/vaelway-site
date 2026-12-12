@@ -11,40 +11,15 @@ Linux, macOS, or Windows Git Bash/MSYS2/Cygwin (Bash 3.2+):
 
 ```sh
 curl -fsSL https://vaelway.com/install.sh | bash
-curl -fsSL https://vaelway.com/install.sh | VAELWAY_VERSION=v0.0.0-alpha.0 bash
-curl -fsSL https://vaelway.com/install.sh | bash -s -- --version v0.0.0-alpha.0 --install-dir "$HOME/.vael"
 ```
-
-Set environment variables on **Bash**, not only on curl: the left side of a pipeline does not configure the installer on the right.
 
 Windows PowerShell 5.1+, or PowerShell 7+ on Windows/Linux/macOS:
 
 ```powershell
 irm https://vaelway.com/install.ps1 | iex
-$env:VAELWAY_VERSION="v0.0.0-alpha.0"; irm https://vaelway.com/install.ps1 | iex
-& ([scriptblock]::Create((irm https://vaelway.com/install.ps1))) -Version v0.0.0-alpha.0 -InstallDir "$HOME/.vael"
 ```
 
-A downloaded local copy also accepts parameters: `./install.ps1 -Version v0.0.0-alpha.0 -InstallDir "$HOME/.vael"`.
-See the [installer options and environment variables](/reference/cli/#installer-options) for all overrides.
-
-The installers use `~/.vael` by default. Add its `bin` directory to your PATH when prompted; Unix profiles are never edited. PowerShell updates Windows user Path unless disabled.
-Downloads verify `SHA256SUMS` before extraction; checksums detect corruption, not independently signed releases. Installation requires published release assets.
-
-Release targets: `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `aarch64-apple-darwin`, and `x86_64-pc-windows-msvc`.
-Bash requires curl, tar, standard Unix utilities, and sha256sum or shasum; Windows Bash shells also require unzip with zipinfo support.
-
-## Build from source
-
-From the [Vaelway workspace](https://github.com/neotales/vaelway), use Rust 1.100 with the locked dependencies already cached. The examples below use a Unix shell.
-
-```sh
-cargo build --release --offline --locked --bin vaelway
-install -Dm755 target/release/vaelway "$HOME/.local/bin/vaelway"
-export PATH="$HOME/.local/bin:$PATH"
-```
-
-To work directly from the checkout, substitute `cargo run --offline --locked --bin vaelway --` for `vaelway` below.
+The default prefix is `~/.vael`. Follow any PATH instructions, then run `vaelway --version`. See [Installation](/getting-started/install/) for supported targets, prerequisites, version pinning, all installer options and environment variables, verification, containers, and source builds.
 
 ## Check the first request
 
