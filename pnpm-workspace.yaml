@@ -1,3 +1,8 @@
 overrides:
   # Astro 7.5.0 ships Satteri 0.4; MDX 8.2 requires 0.5.
   '@astrojs/mdx': 8.1.1
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

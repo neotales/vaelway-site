@@ -1,6 +1,6 @@
 # Vaelway documentation
 
-Source for [vaelway.dev](https://vaelway.dev), covering [Vaelway](https://github.com/neotales/vaelway) `0.0.0-alpha.0`.
+Source for [vaelway.com](https://vaelway.com), covering [Vaelway](https://github.com/neotales/vaelway) `0.0.0-alpha.0`.
 
 Use Node 24 and pnpm 12.26.0. Run `pnpm install --frozen-lockfile` and `pnpm dev`.
 For a static release, run `pnpm build` then `pnpm test`. Serve `dist/` at the site root.

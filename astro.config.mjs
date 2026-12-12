@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://vaelway.dev',
+  site: process.env.SITE_URL ?? 'https://vaelway.com',
   integrations: [starlight({
     title: 'Vaelway',
     disable404Route: true,

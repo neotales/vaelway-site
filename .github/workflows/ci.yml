@@ -1,20 +1,42 @@
-name: Documentation
+name: CI
+
 on:
-  push:
-    branches: [dev]
   pull_request:
+    branches:
+      - dev
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  verify:
+    name: Sync & Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          node-version: 24
-          package-manager-cache: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm test
+          version: "12.26.0"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Astro sync
+        run: pnpm exec astro sync
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Verify
+        run: pnpm test
