@@ -1,6 +1,6 @@
 ---
 title: CLI reference
-description: Vaelway 0.0.0-alpha.0 commands, machine-readable output and exit codes.
+description: Vaelway 0.0.0-alpha.1 commands, machine-readable output and exit codes.
 ---
 
 Use `vaelway <command> --help` for command-specific options. `--json` works on every command, including errors. Check the exit code before consuming a result: `0` means success, `1` operational failure and `2` invalid arguments or configuration.
