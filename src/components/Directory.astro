@@ -1,0 +1,23 @@
+---
+const chapters = [
+  ['Configure the proxy', [
+    ['configuration', 'Configuration', 'Files, environment and hot reload'],
+    ['docker-labels', 'Docker labels', 'Discover routes, services and slots'],
+    ['database-tls', 'Database TLS', 'PostgreSQL, MySQL and Redis'],
+    ['acme-certificates', 'ACME & certificates', 'Issue and store certificates'],
+  ]],
+  ['Operate & extend', [
+    ['blue-green-deployments', 'Blue/green deployments', 'Stage, shift and roll back'],
+    ['admin-dashboard-auth', 'Dashboard & Admin API', 'Accounts, sessions and Vaelspire'],
+    ['embedding-rust', 'Embedding in Rust', 'Run the proxy inside a host application'],
+    ['benchmarks', 'Benchmarks', 'Measure throughput and latency'],
+  ]],
+] as const;
+---
+<nav class="directory" aria-label="Guides">
+  {chapters.map(([title, pages], i) => <section>
+    <h2><small>0{i+1}</small>{title}</h2>
+    {pages.map(([slug, label, summary]) =>
+      <a href={`/guides/${slug}/`}>{label}<span>{summary}</span></a>)}
+  </section>)}
+</nav>

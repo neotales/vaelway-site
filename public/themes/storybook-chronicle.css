@@ -1,0 +1,37 @@
+h1::first-letter {
+  color: var(--vael-accent-text);
+  font-size: 1.23em;
+  text-shadow: 2px 2px var(--vael-bg-canvas), 3px 3px var(--vael-ornament);
+}
+.edition { font-family: var(--vael-font-display); font-variant: small-caps; }
+.directory,.sl-markdown-content hr {
+  border-top: 4px double var(--vael-ornament);
+  position: relative;
+  overflow: visible;
+}
+.directory::before,.sl-markdown-content hr::after {
+  content: '❧';
+  position: absolute;
+  left: 50%; top: -2px;
+  transform: translate(-50%,-50%);
+  color: var(--vael-accent-text);
+  background: var(--vael-bg-canvas);
+  padding: 0 .7rem;
+  font: 2rem Georgia,serif;
+}
+.sidebar-content a[aria-current=page]::before {
+  content: '';
+  display: inline-block;
+  width: .7rem; height: 1.4rem;
+  margin: 0 .55rem -.35rem 0;
+  background: var(--vael-accent-solid);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);
+}
+.sl-markdown-content .starlight-aside {
+  border-inline-start: 4px double var(--vael-ornament);
+  margin-inline-start: 5%;
+  font: italic 1.12rem/1.6 var(--vael-font-display);
+}
+.plate > svg { opacity: .15; }
+.opening .start { border: 3px double var(--vael-bg-canvas); outline: 1px solid var(--vael-accent-solid); }
+.opening .start:focus-visible { outline: 3px solid var(--vael-focus-ring); }

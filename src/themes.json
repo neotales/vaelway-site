@@ -1,0 +1,80 @@
+[
+  {
+    "id": "graphite-copper",
+    "label": "Graphite Copper",
+    "mode": "dark",
+    "category": "product"
+  },
+  {
+    "id": "porcelain-copper",
+    "label": "Porcelain Copper",
+    "mode": "light",
+    "category": "product"
+  },
+  {
+    "id": "obsidian-amethyst",
+    "label": "Obsidian Amethyst",
+    "mode": "dark",
+    "category": "house"
+  },
+  {
+    "id": "alabaster-amethyst",
+    "label": "Alabaster Amethyst",
+    "mode": "light",
+    "category": "house"
+  },
+  {
+    "id": "high-contrast-dark",
+    "label": "High Contrast Dark",
+    "mode": "dark",
+    "category": "a11y"
+  },
+  {
+    "id": "high-contrast-light",
+    "label": "High Contrast Light",
+    "mode": "light",
+    "category": "a11y"
+  },
+  {
+    "id": "winter-yuletide",
+    "label": "Winter Yuletide",
+    "mode": "dark",
+    "category": "seasonal"
+  },
+  {
+    "id": "autumn-harvest",
+    "label": "Autumn Harvest",
+    "mode": "dark",
+    "category": "seasonal"
+  },
+  {
+    "id": "spring-blossom",
+    "label": "Spring Blossom",
+    "mode": "light",
+    "category": "seasonal"
+  },
+  {
+    "id": "summer-solstice",
+    "label": "Summer Solstice",
+    "mode": "light",
+    "category": "seasonal"
+  },
+  {
+    "id": "storybook-chronicle",
+    "label": "Storybook Chronicle",
+    "mode": "light",
+    "category": "expressive"
+  },
+  {
+    "id": "hd2d-chronicle",
+    "label": "HD-2D Chronicle",
+    "mode": "dark",
+    "category": "expressive"
+  },
+  {
+    "id": "starforge-hud",
+    "label": "Starforge HUD",
+    "mode": "dark",
+    "category": "expressive"
+  }
+]

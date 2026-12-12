@@ -1,0 +1,60 @@
+---
+import css from '../tokens.css?raw';
+import themes from '../themes.json';
+const modes = Object.fromEntries(themes.map(t => [t.id, t.mode]));
+const skins = themes.filter(t => t.category === 'expressive').map(t => t.id);
+---
+<style is:inline id="vael-tokens" set:html={css}></style>
+<script define:vars={{ modes, skins }}>
+  const root = document.documentElement;
+  const light = matchMedia('(prefers-color-scheme: light)');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const data = matchMedia('(prefers-reduced-data: reduce)');
+  const net = navigator.connection;
+  const key = 'vael-theme';
+  let preference = 'system';
+  let sheet;
+  try {
+    preference = localStorage.getItem(key);
+    if (preference === 'porcelain-light') {
+      preference = 'porcelain-copper';
+      localStorage.setItem(key, preference);
+    }
+  } catch {}
+
+  function sync() {
+    if (!Object.hasOwn(modes, preference)) preference = 'system';
+    const id = preference === 'system' ? (light.matches ? 'porcelain-copper' : 'graphite-copper') : preference;
+    root.dataset.vaelTheme = id;
+    root.style.colorScheme = root.dataset.theme = modes[id];
+    const skin = skins.includes(id);
+    if (sheet && sheet.dataset.id !== id) {
+      sheet.remove();
+      sheet = null;
+    }
+    if (skin && !sheet) {
+      sheet = document.createElement('link');
+      sheet.rel = 'stylesheet';
+      sheet.dataset.id = id;
+      sheet.href = `/themes/${id}.css`;
+      document.head.append(sheet);
+    }
+    const reduced = motion.matches || data.matches || net?.saveData || ['slow-2g','2g'].includes(net?.effectiveType);
+    root.dataset.themeArt = reduced ? 'off' : skin ? id : 'mark';
+    document.querySelectorAll('[data-picker]').forEach(el => el.value = preference);
+    document.dispatchEvent(new Event('vael-art'));
+  }
+  sync();
+  document.addEventListener('DOMContentLoaded', sync);
+  document.addEventListener('change', ({target}) => {
+    if (!target.matches('[data-picker]')) return;
+    preference = target.value;
+    try { localStorage.setItem(key, preference); } catch {}
+    sync();
+  });
+  light.addEventListener('change', () => { if (preference === 'system') sync(); });
+  for (const source of [motion, data, net]) source?.addEventListener('change', sync);
+  window.addEventListener('storage', event => {
+    if (event.key === key) { preference = event.newValue; sync(); }
+  });
+</script>

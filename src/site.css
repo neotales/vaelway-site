@@ -1,0 +1,98 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
+
+@font-face {
+  font-family: PlexFallback;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 99%; ascent-override: 103%; descent-override: 28%; font-display: swap;
+}
+@font-face {
+  font-family: MonoFallback;
+  src: local("Courier New"), local("Liberation Mono");
+  size-adjust: 100%; ascent-override: 102%; descent-override: 30%; font-display: swap;
+}
+:root, :root[data-theme] {
+  --sl-font: "IBM Plex Sans", PlexFallback, var(--vael-font-sans);
+  --sl-font-mono: "JetBrains Mono", MonoFallback, var(--vael-font-mono);
+  --sl-color-white: var(--vael-text-primary);
+  --sl-color-gray-1: var(--vael-text-primary);
+  --sl-color-gray-2: var(--vael-text-secondary);
+  --sl-color-gray-3: var(--vael-text-muted);
+  --sl-color-gray-4: var(--vael-border-strong);
+  --sl-color-gray-5: var(--vael-bg-elevated);
+  --sl-color-gray-6: var(--vael-bg-surface);
+  --sl-color-gray-7: var(--vael-bg-sunken);
+  --sl-color-black: var(--vael-bg-canvas);
+  --sl-color-bg: var(--vael-bg-canvas);
+  --sl-color-bg-nav: var(--vael-bg-surface);
+  --sl-color-bg-sidebar: var(--vael-bg-surface);
+  --sl-color-bg-inline-code: var(--vael-bg-elevated);
+  --sl-color-hairline: var(--vael-border-default);
+  --sl-color-hairline-light: var(--vael-border-subtle);
+  --sl-color-hairline-shade: var(--vael-border-default);
+  --sl-color-accent: var(--vael-accent-solid);
+  --sl-color-accent-high: var(--vael-accent-text);
+  --sl-color-accent-low: var(--vael-accent-tint);
+  --sl-color-text-accent: var(--vael-accent-text);
+  --sl-color-text-invert: var(--vael-text-on-accent);
+  --sl-color-blue: var(--vael-status-info);
+  --sl-color-blue-low: var(--vael-bg-surface);
+  --sl-color-blue-high: var(--vael-text-primary);
+  --sl-shadow-sm: none; --sl-shadow-md: none; --sl-shadow-lg: none;
+  --line: 1px var(--vael-border-style) var(--vael-border-default);
+  --sl-content-width: 46rem;
+}
+:root[data-vael-theme^="high-contrast"] { --line: 2px solid var(--vael-border-strong); }
+:root[data-has-hero] { --sl-content-width: 67rem; }
+body { font-family: var(--sl-font); }
+h1,h2,h3 { font-family: var(--vael-font-display); letter-spacing: -.032em; }
+:focus-visible { outline: 2px solid var(--vael-focus-ring); outline-offset: 4px; }
+.site-title { color: var(--vael-text-primary); gap: .55rem; letter-spacing: -.04em; }
+.site-title img { width: 1.85rem; }
+.palette { display: inline-flex; gap: .4rem; align-items: center; }
+.palette::before { content: ''; width: .65rem; height: .65rem; background: var(--vael-accent-solid); border-radius: 50%; }
+.palette select { background: var(--vael-bg-surface); color: inherit; font: 500 .9rem var(--sl-font); border: 0; cursor: pointer; }
+.opening { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; gap: 4%; padding: clamp(2rem,6vw,6rem) 0; }
+.edition,.directory small { font: 500 .8rem var(--sl-font-mono); color: var(--vael-accent-text); letter-spacing: .075em; text-transform: uppercase; }
+.opening h1 { font-size: clamp(4rem,7.4vw,6.6rem); line-height: 1.12; margin: .6rem 0 1.25rem; letter-spacing: -.06em; }
+.opening p { font-size: clamp(1.125rem,1.6vw,1.38rem); line-height: 1.5; color: var(--vael-text-muted); max-width: 45ch; }
+.opening nav { display: flex; gap: 1.7rem; align-items: center; margin-top: 2rem; font-weight: 600; }
+.opening a { color: var(--vael-text-primary); text-underline-offset: .3em; }
+.opening .start { background: var(--vael-accent-solid); color: var(--vael-text-on-accent); padding: .7rem 1.25rem; text-decoration: none; border-radius: var(--vael-radius-md); }
+.start span { margin-left: 1rem; }
+.plate { position: relative; color: var(--vael-accent-text); }
+.plate svg { width: 100%; height: auto; display: block; }
+#vignette { position: absolute; inset: 0; }
+.plate:has([data-loaded]) .insignia { visibility: hidden; }
+.plate:not(:has([data-loaded])) > svg { opacity: 1; }
+.weights { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+.weights meter { display: block; width: 100%; }
+.directory { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 7%; border-top: var(--line); }
+.directory section { margin: 0; }
+.directory h2 { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 1.25rem; font-size: 1.65rem; }
+.directory a { display: block; position: relative; margin: 0; padding: .83rem 2rem .83rem 0; color: var(--vael-text-primary); font-weight: 600; border-top: var(--line); text-decoration: none; }
+.directory a::after { content: '→'; position: absolute; right: .4rem; top: 1.35rem; color: var(--vael-accent-text); }
+.directory a span { display: block; color: var(--vael-text-muted); font-size: .94rem; font-weight: 400; margin: 0; }
+.directory a:hover,.opening a:not(.start):hover { color: var(--vael-accent-text); text-decoration: underline; }
+.sidebar-content a[aria-current=page] { background: transparent; color: var(--vael-accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: .25rem; }
+.sl-markdown-content pre { background: var(--vael-bg-surface) !important; padding: 1rem; overflow-x: auto; border-inline-start: 2px solid var(--vael-border-strong); }
+.sl-markdown-content pre, .sl-markdown-content pre span { color: var(--vael-text-primary) !important; }
+.sl-markdown-content :not(pre)>code { overflow-wrap: anywhere; }
+.sl-markdown-content .starlight-aside { background: transparent; border-color: var(--vael-accent-solid); color: inherit; }
+.starlight-aside .starlight-aside__title { color: var(--vael-accent-text); }
+.pagination-links a { border: none; border-top: var(--line); border-radius: 0; box-shadow: none; }
+@media(max-width: 49.99rem) {
+  .opening, .directory { grid-template-columns: 1fr; }
+  .opening { gap: 1.5rem; padding-bottom: 1rem; }
+  .plate { width: min(78%,18rem); justify-self: center; }
+  .opening nav { gap: 1.1rem; flex-wrap: wrap; }
+  :root[data-has-hero] .header .right-group { display: flex; }
+  :root[data-has-hero] .header .social-icons { display: none; }
+  .palette select { max-width: 39vw; font-size: .8rem; }
+  .sl-markdown-content pre, .sl-markdown-content pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

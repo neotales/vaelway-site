@@ -1,0 +1,11 @@
+---
+import themes from '../themes.json';
+---
+<label class="palette">
+  <select data-picker aria-label="Theme">
+    <option value="system">System</option>
+    {Object.entries({ product:'Vaelway', house:'Neotales House', a11y:'High contrast · AAA', seasonal:'Seasonal', expressive:'Expressive' }).map(([group, label]) =>
+      <optgroup label={label}>{themes.filter(t => t.category === group).map(t =>
+        <option value={t.id}>{t.label}</option>)}</optgroup>)}
+  </select>
+</label>

@@ -1,0 +1,59 @@
+---
+const { title, tagline } = Astro.locals.starlightRoute.entry.data.hero!;
+---
+<section class="opening">
+  <div>
+    <div class="edition">Operator guide &nbsp; / &nbsp; 0.0.0-alpha.0</div>
+    <h1 id="_top" data-page-title>{title}</h1>
+    <p>{tagline}</p>
+    <nav aria-label="Start here">
+      <a class="start" href="/getting-started/quickstart/">Quickstart <span>→</span></a>
+      <a href="/reference/cli/">CLI reference</a>
+    </nav>
+  </div>
+  <div class="plate" aria-hidden="true">
+    <svg width="420" height="300" viewBox="0 0 420 300" fill="none" stroke="currentColor">
+      <defs>
+        <pattern id="points" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="currentColor" stroke="none"/></pattern>
+        <g id="circuit">
+          <path d="M16 61h45l59 59h38M31 106h34l29 29h64M1 150h157"/>
+          <circle cx="12" cy="61" r="4"/><circle cx="27" cy="106" r="4"/>
+        </g>
+      </defs>
+      <path fill="url(#points)" opacity=".31" stroke="none" d="M0 23h420v254H0z"/>
+      <g opacity=".65">
+        <use href="#circuit"/><use href="#circuit" transform="translate(420 0) scale(-1 1)"/>
+        <use href="#circuit" transform="translate(0 300) scale(1 -1)"/>
+        <use href="#circuit" transform="translate(420 300) scale(-1 -1)"/>
+      </g>
+      <g class="insignia">
+        <circle cx="210" cy="150" r="126" stroke-dasharray="1 6" stroke-width="5"/>
+        <circle cx="210" cy="150" r="110" opacity=".45"/>
+        <path fill="var(--vael-bg-canvas)" d="M210 54l83 48v96l-83 48-83-48v-96z"/>
+        <path fill="var(--vael-bg-surface)" d="M210 62l76 44v88l-76 44-76-44v-88z"/>
+        <path fill="currentColor" d="M158 116h20l32 59 32-59h20l-46 86h-12zM194 116h32l-16 31z"/>
+      </g>
+    </svg>
+    <div id="vignette"></div>
+  </div>
+</section>
+<script>
+  const slot = document.getElementById('vignette')!;
+  const art = () => document.documentElement.dataset.themeArt;
+  async function render() {
+    const id = art();
+    if (slot.dataset.loaded === id) return;
+    slot.replaceChildren();
+    delete slot.dataset.loaded;
+    if (!id || !document.querySelector('link[data-id]') || id !== document.documentElement.dataset.vaelTheme) return;
+    const response = await fetch(`/themes/${id}.svg`);
+    if (!response.ok) return;
+    const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+    if (id !== art() || svg.localName !== 'svg') return;
+    slot.replaceChildren(svg);
+    slot.dataset.loaded = id;
+  }
+  const update = () => requestAnimationFrame(() => requestAnimationFrame(() => render().catch(() => {})));
+  document.addEventListener('vael-art', update);
+  update();
+</script>

@@ -1,0 +1,28 @@
+.opening .start,button:not(:focus-visible) { clip-path: var(--vael-clip-button); }
+dialog,.sl-markdown-content pre,.sl-markdown-content .starlight-aside { clip-path: var(--vael-clip-panel); }
+.opening .start:focus-visible { clip-path: none; }
+.directory small::before { content: 'SEC-'; }
+.directory small,.edition,table { font-family: var(--vael-font-mono); font-variant-numeric: tabular-nums; }
+.directory small { font-size: .75rem; letter-spacing: 0; white-space: nowrap; }
+.directory h2 { font-size: 1.25rem; }
+.directory { border-top: 2px dashed var(--vael-accent-solid); }
+.plate::before,.plate::after {
+  position: absolute;
+  left: 0; right: 0;
+  display: block;
+  text-align-last: justify;
+  color: var(--vael-alert);
+  font: 1.8rem/1 var(--vael-font-mono);
+}
+.plate::before { content: '┌ ┐'; top: 0; }
+.plate::after { content: '└ ┘'; bottom: 0; }
+.plate > svg { opacity: .35; }
+.opening h1 { font-size: clamp(3rem,6vw,5.5rem); }
+@media(prefers-reduced-motion: no-preference) {
+  :root:not([data-theme-art=off]) .plate {
+    background: repeating-linear-gradient(#F59E0B0A 0 1px,transparent 1px 5px),
+      repeating-linear-gradient(90deg,#F59E0B0A 0 1px,transparent 1px 32px);
+  }
+  .directory a,.opening nav a { transition: transform 120ms steps(3); }
+  .directory a:is(:focus-visible,:hover),.opening nav a:is(:focus-visible,:hover) { transform: translateX(4px); }
+}
