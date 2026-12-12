@@ -33,7 +33,8 @@ The default prefix is `~/.vael`. After installation, follow any PATH instruction
 | `VAELWAY_NO_MODIFY_PATH` | `--no-modify-path` | `-NoModifyPath` | false | Suppresses the Unix PATH hint; in PowerShell on Windows, disables user Path updates. |
 | `VAELWAY_RELEASE_BASE` | `--release-base` | `-ReleaseBase` | `https://github.com/neotales/vaelway/releases/download` | Base URL; the installer appends `/TAG/SHA256SUMS` and `/TAG/ARCHIVE`. |
 | `VAELWAY_LATEST_URL` | `--latest-url` | `-LatestUrl` | Unset: use the two default pointer URLs below | A nonempty override replaces both URLs, with no default fallback. |
-| `VAELWAY_TARGET` | `--target` | `-Target` | Detected release triple | Must be one of the four supported targets below. The installed binary is executed for verification, so it must run on the host. |
+| `VAELWAY_TARGET` | `--target` | `-Target` | Detected release target | Accepts the eight normalized slugs below and their Rust target triple aliases. The installed binary is executed for verification, so it must run on the host. |
+| `VAELWAY_LIBC` | `--libc` | `-Libc` | Detected Linux libc | `gnu` or `musl`; Linux only, with automatic Alpine/musl detection. An explicit target takes precedence. |
 | `VAELWAY_QUIET` | `-q`, `--quiet` | `-Quiet` | false | Suppresses installer logs and Unix PATH hints, not failures or Windows Path updates. |
 | `VAELWAY_ALLOW_INSECURE_LOCALHOST` | — | — | Disabled | **Local mock tests only:** exactly `1` permits HTTP URLs with the exact `localhost` or `127.0.0.1` authority, optionally with a port. Never use for release downloads. |
 
@@ -80,12 +81,18 @@ A downloaded local copy accepts the same options: `bash ./install.sh --version v
 
 | Platform | Target | Archive |
 | --- | --- | --- |
-| Linux x86-64 (GNU libc) | `x86_64-unknown-linux-gnu` | `.tar.gz` |
-| Linux ARM64 (GNU libc) | `aarch64-unknown-linux-gnu` | `.tar.gz` |
-| macOS Apple Silicon | `aarch64-apple-darwin` | `.tar.gz` |
-| Windows x86-64 | `x86_64-pc-windows-msvc` | `.zip` |
+| Linux x86-64 (GNU libc) | `linux-amd64` | `.tar.gz` |
+| Linux ARM64 (GNU libc) | `linux-arm64` | `.tar.gz` |
+| Linux x86-64 (musl) | `linux-amd64-musl` | `.tar.gz` |
+| Linux ARM64 (musl) | `linux-arm64-musl` | `.tar.gz` |
+| macOS Intel | `macos-amd64` | `.tar.gz` |
+| macOS Apple Silicon | `macos-arm64` | `.tar.gz` |
+| Windows x86-64 | `windows-amd64` | `.zip` |
+| Windows ARM64 | `windows-arm64` | `.zip` |
 
-Both scripts detect the OS and architecture and recognize Apple Silicon running under Rosetta. There is no Intel macOS, Windows ARM64, or Linux musl release target in these installers.
+Both scripts detect the OS and architecture and recognize Apple Silicon running under Rosetta. On Linux, they select musl when `/etc/alpine-release` exists or `ldd --version` reports musl; otherwise they select GNU libc. Override detection with `VAELWAY_LIBC=gnu` or `VAELWAY_LIBC=musl` (`--libc` / `-Libc`).
+
+`VAELWAY_TARGET` also accepts Rust triple aliases: `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-pc-windows-msvc`, and `aarch64-pc-windows-msvc`. These are normalized to the corresponding slugs above before downloading; an explicit target overrides libc detection and selection.
 
 ## Version lookup and downloads
 
@@ -93,10 +100,12 @@ Without a pinned version, the installer reads [https://vaelway.com/latest.txt](h
 
 `VAELWAY_LATEST_URL` replaces that lookup list. `VAELWAY_VERSION` bypasses lookup entirely. Changing the pointer URL does not change the release base URL.
 
-Archives are named `vaelway-TAG-TARGET.tar.gz` (Unix) or `vaelway-TAG-TARGET.zip` (Windows). For example:
+Archives are named `vaelway-TAG-TARGET.tar.gz` (Unix) or `vaelway-TAG-TARGET.zip` (Windows), using normalized target slugs. For example:
 
 ```text
-https://github.com/neotales/vaelway/releases/download/v0.0.0-alpha.0/vaelway-v0.0.0-alpha.0-x86_64-unknown-linux-gnu.tar.gz
+https://github.com/neotales/vaelway/releases/download/v0.0.0-alpha.0/vaelway-v0.0.0-alpha.0-linux-amd64.tar.gz
+https://github.com/neotales/vaelway/releases/download/v0.0.0-alpha.0/vaelway-v0.0.0-alpha.0-linux-amd64-musl.tar.gz
+https://github.com/neotales/vaelway/releases/download/v0.0.0-alpha.0/vaelway-v0.0.0-alpha.0-windows-arm64.zip
 ```
 
 ### Checksum and archive verification
@@ -143,7 +152,7 @@ Download your target's archive and `SHA256SUMS` from the [release](https://githu
 
 ```sh
 version=v0.0.0-alpha.0
-target=x86_64-unknown-linux-gnu
+target=linux-amd64
 bundle="vaelway-$version-$target"
 asset="$bundle.tar.gz"
 base="https://github.com/neotales/vaelway/releases/download/$version"
@@ -157,7 +166,7 @@ test "$(wc -l < selected.sha256)" -eq 1 &&
   install -Dm644 "$bundle/LICENSE.md" "$HOME/.vael/share/vaelway/LICENSE.md"
 ```
 
-On macOS use the Apple Silicon target, `shasum -a 256 -c selected.sha256` instead of `sha256sum`, and `mkdir -p` plus `install` without `-D`. On Windows download the `.zip`, compare `(Get-FileHash .\ARCHIVE.zip -Algorithm SHA256).Hash` with its exact entry in `SHA256SUMS`, then extract and copy `vaelway.exe` and `LICENSE.md` into the layout above. Configure PATH yourself.
+For Linux musl, use `target=linux-amd64-musl` (or `linux-arm64-musl` for ARM64). On macOS use `macos-amd64` for Intel or `macos-arm64` for Apple Silicon, `shasum -a 256 -c selected.sha256` instead of `sha256sum`, and `mkdir -p` plus `install` without `-D`. On Windows download the matching `.zip` (for example, `vaelway-v0.0.0-alpha.0-windows-arm64.zip`), compare `(Get-FileHash .\ARCHIVE.zip -Algorithm SHA256).Hash` with its exact entry in `SHA256SUMS`, then extract and copy `vaelway.exe` and `LICENSE.md` into the layout above. Configure PATH yourself.
 
 Manual extraction does not perform the installers' archive allowlist checks; inspect the archive paths and types before extracting, or use an installer for those checks.
 
