@@ -15,7 +15,7 @@ export default defineConfig({
       ThemeSelect: './src/components/ThemeSelect.astro',
       Hero: './src/components/Hero.astro',
     },
-    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/neotales/vaelway' }],
+    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vaelworks/vaelway' }],
     sidebar: [
       { label: 'Getting started', items: ['getting-started/install', 'getting-started/quickstart', 'guides/configuration'] },
       { label: 'Routing & TLS', items: ['guides/docker-labels', 'guides/database-tls', 'guides/acme-certificates'] },

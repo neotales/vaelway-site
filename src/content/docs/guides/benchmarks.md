@@ -52,6 +52,6 @@ A throughput drop or p99 increase **greater than** 15% fails this comparison. Mi
 | HTTPS HTTP/2 proxy | 1,825.10 | 49,310.69 |
 | PostgreSQL TLS | 736.34 | 3,988.31 |
 
-The roughly 72× HTTP/1 change belongs to this workload. The [recorded baseline](https://github.com/neotales/vaelway/blob/dev/benchmarks/BASELINE.md) used eight logical CPUs on Linux x86-64, concurrency 32, one second of warmup and three measured seconds on a non-isolated machine. L4 TLS and path normalization both exceeded the 15% p99 regression threshold.
+The roughly 72× HTTP/1 change belongs to this workload. The [recorded baseline](https://github.com/vaelworks/vaelway/blob/dev/benchmarks/BASELINE.md) used eight logical CPUs on Linux x86-64, concurrency 32, one second of warmup and three measured seconds on a non-isolated machine. L4 TLS and path normalization both exceeded the 15% p99 regression threshold.
 
 Latencies include scheduling and full body transfer. The closed-loop tester does not correct coordinated omission. MiB/s counts application payload; Linux peak RSS covers the whole process lifetime. Repeat longer runs before drawing conclusions.

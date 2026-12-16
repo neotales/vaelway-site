@@ -37,7 +37,7 @@ routes "api" {
 }
 ```
 
-Save as `api.ucl` and run `vaelway explain --config api.ucl --host api.example.com --path /api/orders --method GET --json`. Look for `"matched_route":"api"` and `"rewritten_path":"/orders"`: the route strips `/api` before forwarding. Compare the production-style [UCL](https://github.com/neotales/vaelway/blob/dev/examples/vaelway.ucl) and [TOML](https://github.com/neotales/vaelway/blob/dev/examples/vaelway.toml) examples for the same five listeners.
+Save as `api.ucl` and run `vaelway explain --config api.ucl --host api.example.com --path /api/orders --method GET --json`. Look for `"matched_route":"api"` and `"rewritten_path":"/orders"`: the route strips `/api` before forwarding. Compare the production-style [UCL](https://github.com/vaelworks/vaelway/blob/dev/examples/vaelway.ucl) and [TOML](https://github.com/vaelworks/vaelway/blob/dev/examples/vaelway.toml) examples for the same five listeners.
 
 ## Environment and secrets
 

@@ -31,7 +31,7 @@ The default prefix is `~/.vael`. After installation, follow any PATH instruction
 | `VAELWAY_INSTALL_DIR`              | `-d`, `--install-dir` | `-InstallDir`        | `VAEL_INSTALL_DIR`, then `~/.vael`                      | Installation prefix, not the `bin` directory.                                                                                                                          |
 | `VAEL_INSTALL_DIR`                 | `-d`, `--install-dir` | `-InstallDir`        | `~/.vael`                                               | Fallback only when `VAELWAY_INSTALL_DIR` is unset.                                                                                                                     |
 | `VAELWAY_NO_MODIFY_PATH`           | `--no-modify-path`    | `-NoModifyPath`      | false                                                   | Suppresses the Unix PATH hint; in PowerShell on Windows, disables user Path updates.                                                                                   |
-| `VAELWAY_RELEASE_BASE`             | `--release-base`      | `-ReleaseBase`       | `https://github.com/neotales/vaelway/releases/download` | Base URL; the installer appends `/TAG/SHA256SUMS` and `/TAG/ARCHIVE`.                                                                                                  |
+| `VAELWAY_RELEASE_BASE`             | `--release-base`      | `-ReleaseBase`       | `https://github.com/vaelworks/vaelway/releases/download` | Base URL; the installer appends `/TAG/SHA256SUMS` and `/TAG/ARCHIVE`.                                                                                                  |
 | `VAELWAY_LATEST_URL`               | `--latest-url`        | `-LatestUrl`         | Unset: use the two default pointer URLs below           | A nonempty override replaces both URLs, with no default fallback.                                                                                                      |
 | `VAELWAY_TARGET`                   | `--target`            | `-Target`            | Detected release target                                 | Accepts the ten normalized slugs below and their Rust target triple aliases. The installed binary is executed for verification, so it must run on the host.            |
 | `VAELWAY_LIBC`                     | `--libc`              | `-Libc`              | Detected Linux libc                                     | `gnu` or `musl`; Linux only, with automatic Alpine/musl detection. An explicit target takes precedence.                                                                |
@@ -100,16 +100,16 @@ Both scripts detect the OS and architecture and recognize Apple Silicon running 
 
 ## Version lookup and downloads
 
-Without a pinned version, the installer reads [https://vaelway.com/latest.txt](https://vaelway.com/latest.txt), then falls back to [GitHub raw on `dev`](https://raw.githubusercontent.com/neotales/vaelway/dev/latest.txt) if the pointer is unavailable or invalid. Bash aborts on a NUL-containing pointer rather than falling back. A pointer is limited to 128 bytes and must contain a valid `v`-prefixed release tag, at most 80 characters, such as `v0.0.0-alpha.1`; build metadata (`+...`) is not accepted.
+Without a pinned version, the installer reads [https://vaelway.com/latest.txt](https://vaelway.com/latest.txt), then falls back to [GitHub raw on `dev`](https://raw.githubusercontent.com/vaelworks/vaelway/dev/latest.txt) if the pointer is unavailable or invalid. Bash aborts on a NUL-containing pointer rather than falling back. A pointer is limited to 128 bytes and must contain a valid `v`-prefixed release tag, at most 80 characters, such as `v0.0.0-alpha.1`; build metadata (`+...`) is not accepted.
 
 `VAELWAY_LATEST_URL` replaces that lookup list. `VAELWAY_VERSION` bypasses lookup entirely. Changing the pointer URL does not change the release base URL.
 
 Archives are named `vaelway-TAG-TARGET.tar.gz` (Unix) or `vaelway-TAG-TARGET.zip` (Windows), using normalized target slugs. For example:
 
 ```text
-https://github.com/neotales/vaelway/releases/download/v0.0.0-alpha.1/vaelway-v0.0.0-alpha.1-linux-amd64.tar.gz
-https://github.com/neotales/vaelway/releases/download/v0.0.0-alpha.1/vaelway-v0.0.0-alpha.1-linux-amd64-musl.tar.gz
-https://github.com/neotales/vaelway/releases/download/v0.0.0-alpha.1/vaelway-v0.0.0-alpha.1-windows-arm64.zip
+https://github.com/vaelworks/vaelway/releases/download/v0.0.0-alpha.1/vaelway-v0.0.0-alpha.1-linux-amd64.tar.gz
+https://github.com/vaelworks/vaelway/releases/download/v0.0.0-alpha.1/vaelway-v0.0.0-alpha.1-linux-amd64-musl.tar.gz
+https://github.com/vaelworks/vaelway/releases/download/v0.0.0-alpha.1/vaelway-v0.0.0-alpha.1-windows-arm64.zip
 ```
 
 ### Checksum and archive verification
@@ -148,18 +148,20 @@ The `v0.0.0-alpha.1` image supports all three architectures: `linux/amd64`, `lin
 docker pull ghcr.io/neotales/vaelway:v0.0.0-alpha.1
 ```
 
+Note that `v0.0.0-alpha.1` was published under `ghcr.io/neotales/vaelway` before the `vaelworks` organization transfer, while future releases (`v0.1.0+`) publish to `ghcr.io/vaelworks/vaelway`.
+
 Mount your configuration and writable state when running the proxy. See the [Docker quickstart](/getting-started/quickstart/#run-with-docker) for the configuration and volume pattern.
 
 ### Manual archive download
 
-Download your target's archive and `SHA256SUMS` from the [release](https://github.com/neotales/vaelway/releases/tag/v0.0.0-alpha.1). For Linux x86-64, in an empty working directory:
+Download your target's archive and `SHA256SUMS` from the [release](https://github.com/vaelworks/vaelway/releases/tag/v0.0.0-alpha.1). For Linux x86-64, in an empty working directory:
 
 ```sh
 version=v0.0.0-alpha.1
 target=linux-amd64
 bundle="vaelway-$version-$target"
 asset="$bundle.tar.gz"
-base="https://github.com/neotales/vaelway/releases/download/$version"
+base="https://github.com/vaelworks/vaelway/releases/download/$version"
 curl -fsSL "$base/$asset" -o "$asset"
 curl -fsSL "$base/SHA256SUMS" -o SHA256SUMS
 awk -v name="$asset" '$2 == name { print }' SHA256SUMS > selected.sha256
@@ -176,10 +178,10 @@ Manual extraction does not perform the installers' archive allowlist checks; ins
 
 ### Build from source
 
-Use Rust **1.100** and the [Vaelway workspace](https://github.com/neotales/vaelway):
+Use Rust **1.100** and the [Vaelway workspace](https://github.com/vaelworks/vaelway):
 
 ```sh
-git clone --branch v0.0.0-alpha.1 https://github.com/neotales/vaelway.git
+git clone --branch v0.0.0-alpha.1 https://github.com/vaelworks/vaelway.git
 cd vaelway
 cargo build --release --locked --bin vaelway
 install -Dm755 target/release/vaelway "$HOME/.local/bin/vaelway"
